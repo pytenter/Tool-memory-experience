@@ -41,7 +41,8 @@ class GPTModel(BaseModel):
         from openai import OpenAI
         self.client = OpenAI(
             api_key = os.environ.get("OPENAI_API_KEY"),
-            organization = os.environ.get("OPENAI_ORGANIZATION")
+            organization = os.environ.get("OPENAI_ORGANIZATION"),
+            base_url = os.environ.get("OPENAI_BASE_URL", None)
         )
         self.params = params
 

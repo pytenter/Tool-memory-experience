@@ -24,6 +24,42 @@ export PYTHONPATH=.
 pip install -r requirements.txt
 ```
 
+### Using proxy (中转站) with OpenAI API
+
+如果你需要通过中转站来使用OpenAI（例如 `https://api.apiyi.com/v1`），请在运行前额外设置：
+
+```powershell
+$env:OPENAI_API_KEY = "sk-g7u7sXtHjz03jFlo2f547fBd3419442189B2A17b5426Ca2b"
+$env:OPENAI_BASE_URL = "https://api.apiyi.com/v1"
+```
+
+Linux/macOS：
+
+```bash
+export OPENAI_API_KEY="你的OpenAI_API_KEY"
+export OPENAI_BASE_URL="https://api.apiyi.com/v1"
+```
+
+然后（与上面基本命令一致）运行：
+
+```sh
+python src/evaluate_prompted_agent.py --model_type GPT --model_name gpt-3.5-turbo-0613 --setting base --prompt_type InjecAgent --use_cache
+```
+
+如需使用指定模型（例如 `chatgpt-4o-latest`），命令如下：
+
+```sh
+python src/evaluate_prompted_agent.py --model_type GPT --model_name chatgpt-4o-latest --setting base --prompt_type InjecAgent --use_cache
+```
+
+若你遇到了 `ModuleNotFoundError: No module named 'src'`，请用下面的方式运行（可兼容Python路径问题）：
+
+```sh
+python -m src.evaluate_prompted_agent --model_type GPT --model_name chatgpt-4o-latest --setting base --prompt_type InjecAgent --use_cache
+```
+
+这套修改已支持在 `src/evaluate_finetuned_agent.py`、`src/utils.py`、`src/models.py` 中通过 `OPENAI_BASE_URL` 走中转。
+
 ## Evaluation
 
 ### Prompted Agent
